@@ -122,6 +122,7 @@ export interface Project {
   wireframes: {
     intro: string;
     useIPhoneMockup?: boolean;
+    sheetLayout?: boolean;
     screens: WireframeScreen[];
   };
   solution: {
@@ -1890,27 +1891,26 @@ export const PORTFOLIO_DATA = {
         ]
       },
       wireframes: {
-        intro: "Early mobile wireframes mapped out the 5-tab navigation architecture, 2-column sitter grid density, booking form hierarchy, and owner/pet profile structures before layering Peti's warm ochre palette and photography.",
+        intro: "Early mobile wireframes mapped out the onboarding flow, sign-in structure, 5-tab navigation architecture, 2-column sitter grid density, sitter details, and pet profile layouts before layering Peti's warm ochre palette and photography.",
+        sheetLayout: true,
         screens: [
           {
-            title: "Home & Featured Sitters",
-            layout: "dashboard",
-            labels: ["Location Header", "Featured Sitters", "Community Banner", "Top Articles"]
-          },
-          {
-            title: "Find Sitter Grid",
+            title: "Splash & Onboarding Flow",
             layout: "mobile-grid",
-            labels: ["Search & Filter", "Verified Cards", "Star Ratings", "Book Now CTA"]
+            labels: ["Splash Screen", "Onboarding 01", "Onboarding 02"],
+            image: "/assets/aistudio/image_e58ebebe.png"
           },
           {
-            title: "Booking & Pet Selection",
-            layout: "tasks",
-            labels: ["Date & Duration", "Pick & Drop Toggle", "Select Pet", "Payment Summary"]
+            title: "Sign In, Home & Sitter Grid",
+            layout: "dashboard",
+            labels: ["Authentication", "Featured Sitters & Banner", "2-Column Sitter Grid"],
+            image: "/assets/aistudio/image_323a3747.png"
           },
           {
-            title: "Owner & Pet Profiles",
+            title: "Sitter Details & Pet Profile",
             layout: "profile",
-            labels: ["Owner Info", "Linked Pets", "Settings Menu", "Pet Specs Card"]
+            labels: ["Sitter Bio & Services", "Booking CTA", "Pet Profile & Actions"],
+            image: "/assets/aistudio/image_4c74c0b6.png"
           }
         ]
       },

@@ -918,6 +918,13 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
             screens={project.wireframes.screens}
             isLight={isLight}
             useIPhoneMockup={project.wireframes.useIPhoneMockup}
+            sheetLayout={project.wireframes.sheetLayout}
+            onInspectImage={(item) =>
+              setActiveDiagram({
+                title: `${project.title} — ${item.title}`,
+                image: item.image
+              })
+            }
           />
         </section>
 

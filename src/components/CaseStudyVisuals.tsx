@@ -1,4 +1,5 @@
 import React from 'react';
+import { Maximize2 } from 'lucide-react';
 import {
   DonutChartItem,
   PersonaProfile,
@@ -684,6 +685,8 @@ interface WireframeBoardProps {
   screens: WireframeScreen[];
   isLight: boolean;
   useIPhoneMockup?: boolean;
+  sheetLayout?: boolean;
+  onInspectImage?: (item: { title: string; image: string }) => void;
 }
 
 interface IPhoneMockupProps {
@@ -987,9 +990,80 @@ const WireframeTile: React.FC<{ screen: WireframeScreen; isLight: boolean }> = (
 export const LowFidelityWireframes: React.FC<WireframeBoardProps> = ({
   screens,
   isLight,
-  useIPhoneMockup = false
+  useIPhoneMockup = false,
+  sheetLayout = false,
+  onInspectImage
 }) => {
   const hasRealImages = screens.some((s) => Boolean(s.image));
+
+  if (hasRealImages && sheetLayout) {
+    return (
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+        {screens.map((screen, idx) => (
+          <figure
+            key={screen.title}
+            className={`group rounded-2xl border overflow-hidden flex flex-col transition-colors ${
+              isLight
+                ? 'bg-white border-zinc-200/90 shadow-2xs hover:border-zinc-300'
+                : 'bg-zinc-900/60 border-zinc-800 hover:border-zinc-700'
+            }`}
+          >
+            {screen.image && (
+              <button
+                type="button"
+                onClick={() =>
+                  onInspectImage?.({
+                    title: `${screen.title} — Low-Fidelity Wireframe`,
+                    image: screen.image!
+                  })
+                }
+                aria-label={`Inspect ${screen.title} low-fidelity wireframe`}
+                className={`relative block w-full overflow-hidden bg-[#f9f9f9] ${
+                  onInspectImage ? 'cursor-pointer' : 'cursor-default'
+                }`}
+              >
+                <img
+                  src={screen.image}
+                  alt={`${screen.title} low-fidelity wireframe`}
+                  loading="lazy"
+                  className="w-full h-auto block object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                />
+                {onInspectImage && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium shadow-sm opacity-0 group-hover:opacity-100 transition-opacity ${
+                      isLight
+                        ? 'bg-white/95 border-zinc-200 text-zinc-800'
+                        : 'bg-zinc-900/90 border-zinc-700 text-zinc-100'
+                    }`}
+                  >
+                    <Maximize2 className="w-3 h-3" />
+                    <span>Inspect</span>
+                  </span>
+                )}
+              </button>
+            )}
+            <figcaption
+              className={`px-5 py-3.5 border-t flex items-center justify-between gap-2 text-xs ${
+                isLight
+                  ? 'border-zinc-100 text-zinc-800'
+                  : 'border-zinc-800/80 text-zinc-200'
+              }`}
+            >
+              <span className="font-semibold tracking-tight">{screen.title}</span>
+              <span
+                className={`font-mono text-[11px] tabular-nums ${
+                  isLight ? 'text-zinc-400' : 'text-zinc-500'
+                }`}
+              >
+                0{idx + 1}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    );
+  }
 
   if (hasRealImages) {
     return (
