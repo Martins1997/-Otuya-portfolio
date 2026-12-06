@@ -2113,6 +2113,18 @@ export const PORTFOLIO_DATA = {
       lightboxMode: "pan-x",
       screenCountLabel: "6-Screen Flow",
       accentBg: "#444444"
+    },
+    {
+      id: "pay4me-redesign",
+      title: "Pay4Me — Website Redesign",
+      category: "Web Design",
+      year: "2026",
+      summary: "A modern web redesign for Pay4Me App—highlighting cross-border tuition, SEVIS, WES, and visa payments with clear step-by-step onboarding and social proof.",
+      image: "/assets/aistudio/image_fffe650c.png",
+      imageFit: "cover",
+      imagePosition: "top",
+      lightboxMode: "scroll-y",
+      screenCountLabel: "Full-Page Site"
     }
   ] as PlaygroundItem[]
 };
