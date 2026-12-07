@@ -213,7 +213,7 @@ export const PORTFOLIO_DATA = {
     location: "Lagos, Nigeria",
     email: "martinsotuya1997@gmail.com",
     linkedin: "https://www.linkedin.com/in/otuya-martins",
-    whatsapp: "https://wa.me/message/NCTMBWITEQEFB1",
+    whatsapp: "https://wa.me/2349039656267",
     resumeUrl: "/assets/aistudio/My_Resume_055b356e",
     status: "Open to opportunities · Full-time & Selected Projects",
     heroHeadline: "I design software that feels like it actually understands the person using it.",

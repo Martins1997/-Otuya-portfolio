@@ -8,9 +8,13 @@ interface ContactSectionProps {
   theme?: 'dark' | 'light';
 }
 
+const WHATSAPP_DIRECT_URL = 'https://wa.me/2349039656267';
+
 export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' }) => {
   const [copied, setCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submittedUrl, setSubmittedUrl] = useState<string>('');
+  const [formError, setFormError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,19 +31,41 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
 
   const buildWhatsAppUrl = () => {
     const text = [
-      `Hi Martins, I'm ${formData.name.trim()}.`,
+      `Hi Martins,`,
+      '',
+      `Name: ${formData.name.trim()}`,
       `Email: ${formData.email.trim()}`,
       '',
+      `Message:`,
       formData.message.trim(),
     ].join('\n');
-    return `${PORTFOLIO_DATA.personal.whatsapp}?text=${encodeURIComponent(text)}`;
+    return `${WHATSAPP_DIRECT_URL}?text=${encodeURIComponent(text)}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    if (!trimmedName) {
+      setFormError('Please enter your name before sending.');
+      return;
+    }
+    if (!emailPattern.test(trimmedEmail)) {
+      setFormError('Please enter a valid email address.');
+      return;
+    }
+    if (!trimmedMessage) {
+      setFormError('Please include a brief message.');
+      return;
+    }
+
+    setFormError(null);
     const whatsappUrl = buildWhatsAppUrl();
+    setSubmittedUrl(whatsappUrl);
+
     const link = document.createElement('a');
     link.href = whatsappUrl;
     link.target = '_blank';
@@ -269,7 +295,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                     </p>
                     <div className="pt-2 flex flex-col items-center gap-3">
                       <motion.a
-                        href={buildWhatsAppUrl()}
+                        href={submittedUrl || buildWhatsAppUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ y: -2, scale: 1.02 }}
@@ -280,13 +306,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                             : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105]'
                         }`}
                       >
-                        <span>Open WhatsApp DM</span>
+                        <span>Open WhatsApp Chat</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </motion.a>
                       <button
                         type="button"
                         onClick={() => {
                           setFormSubmitted(false);
+                          setSubmittedUrl('');
+                          setFormError(null);
                           setFormData({
                             name: '',
                             email: '',
@@ -366,7 +394,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         rows={4}
                         placeholder="Tell me a bit about what you're building, the timeline, or what you're looking for in a designer..."
                         value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        onChange={(e) => {
+                          if (formError) setFormError(null);
+                          setFormData({ ...formData, message: e.target.value });
+                        }}
                         className={`w-full px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none resize-none ${
                           isLight
                             ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-400'
@@ -374,6 +405,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         }`}
                       />
                     </div>
+
+                    {formError && (
+                      <p
+                        role="alert"
+                        className={`text-xs font-medium px-3.5 py-2 rounded-xl border ${
+                          isLight
+                            ? 'bg-red-50 border-red-200 text-red-700'
+                            : 'bg-red-950/40 border-red-800/60 text-red-300'
+                        }`}
+                      >
+                        {formError}
+                      </p>
+                    )}
 
                     <motion.button
                       type="submit"
