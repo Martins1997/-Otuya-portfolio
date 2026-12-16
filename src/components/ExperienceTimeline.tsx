@@ -39,7 +39,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
           className="mb-12"
         >
@@ -112,7 +112,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.35, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
                   className={`rounded-2xl transition-colors duration-200 border overflow-hidden ${
                     isExpanded 

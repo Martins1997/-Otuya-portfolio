@@ -214,13 +214,13 @@ export const PORTFOLIO_DATA = {
     email: "martinsotuya1997@gmail.com",
     linkedin: "https://www.linkedin.com/in/otuya-martins",
     whatsapp: "https://wa.me/2349039656267",
-    resumeUrl: "/assets/aistudio/My_Resume_055b356e",
+    resumeUrl: "/Otuya_Martins_Resume.pdf",
     status: "Open to opportunities · Full-time & Selected Projects",
     heroHeadline: "I design software that feels like it actually understands the person using it.",
     heroGreeting: "Hi, I’m Martins.",
     heroSubtext: "Product designer with a head for Mathematics and a heart for people. I help teams turn complex ideas and cluttered workflows into calm, human-centred products.",
-    yearsExperience: "4+ years",
-    totalExperienceNote: "4+ years UI/UX design experience (began 2022).",
+    yearsExperience: "2 years",
+    totalExperienceNote: "2 years of experience in UI/UX and product design.",
   },
 
   principles: [
@@ -248,7 +248,7 @@ export const PORTFOLIO_DATA = {
 
   experienceTimeline: [
     {
-      period: "Apr 2026",
+      period: "Apr 2026 – Present",
       role: "Freelance Product Designer (UI/UX)",
       company: "Freelance",
       location: "Remote",
@@ -2065,7 +2065,7 @@ export const PORTFOLIO_DATA = {
       "Junior / Mid Product Designer",
       "Design Systems Designer"
     ],
-    experienceSummary: "4+ years of UI/UX and product design experience (began 2022), spanning fintech, healthtech, agritech, edtech, and proptech.",
+    experienceSummary: "2 years of experience in UI/UX and product design, spanning fintech, healthtech, agritech, edtech, and proptech.",
     keyDifferentiator: "Degree in Mathematics from Lagos State University — brings rare analytical depth, structured combinatorial logic, and relentless edge-case consideration to product teams.",
     locationPreference: "Based in Lagos, Nigeria (WAT / GMT+1). Available for remote roles worldwide, hybrid, and contract engagements.",
     availability: "Available immediately for full-time or contract roles.",

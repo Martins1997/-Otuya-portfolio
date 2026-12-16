@@ -72,7 +72,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 My journey into product design started with a foundational curiosity about how complex structures function. While studying Mathematics at Lagos State University, I spent hours deconstructing formal proofs and combinatorial networks. That mindset stayed with me when I transitioned into digital product design in 2022.
               </p>
               <p>
-                Over the past two years of professional practice, I’ve collaborated with founding teams, product managers, and developers across Lagos and international timezones. I don’t believe in designing screens in isolation; I believe in understanding the business model, shadowing the people doing the work, and designing software that makes their day demonstrably easier.
+                With 2 years of experience in product design, I’ve collaborated with founding teams, product managers, and developers across Lagos and international timezones. I don’t believe in designing screens in isolation; I believe in understanding the business model, shadowing the people doing the work, and designing software that makes their day demonstrably easier.
               </p>
               <p>
                 When engineers receive a Figma file from me, they don't find detached artboards with missing edge cases. They find tokenized variables, responsive auto-layout structures, clear interaction states (hover, focus, empty, error), and zero guesswork.
@@ -81,7 +81,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             {/* Links & Contact */}
             <div
-              className={`pt-6 border-t flex flex-wrap items-center gap-x-8 gap-y-4 ${
+              className={`pt-4 border-t flex flex-wrap items-center gap-x-6 gap-y-2 ${
                 isLight ? 'border-zinc-200/80' : 'border-zinc-800/80'
               }`}
             >
@@ -91,7 +91,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 onClick={onOpenResume}
-                className={`group inline-flex items-center gap-1.5 text-base sm:text-lg font-medium transition-colors cursor-pointer ${
+                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors cursor-pointer ${
                   isLight
                     ? 'text-zinc-600 hover:text-zinc-950'
                     : 'text-zinc-400 hover:text-white'
@@ -107,7 +107,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 rel="noopener noreferrer"
                 whileHover={{ y: -2 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className={`group inline-flex items-center gap-1.5 text-base sm:text-lg font-medium transition-colors ${
+                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors ${
                   isLight
                     ? 'text-zinc-600 hover:text-zinc-950'
                     : 'text-zinc-400 hover:text-white'
@@ -121,7 +121,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 href={`mailto:${PORTFOLIO_DATA.personal.email}`}
                 whileHover={{ y: -2 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className={`group inline-flex items-center gap-1.5 text-base sm:text-lg font-medium transition-colors ${
+                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors ${
                   isLight
                     ? 'text-zinc-600 hover:text-zinc-950'
                     : 'text-zinc-400 hover:text-white'

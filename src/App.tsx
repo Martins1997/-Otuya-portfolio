@@ -15,6 +15,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CaseStudyDetail } from './components/CaseStudyDetail';
 import { ResumeModal } from './components/ResumeModal';
+import { NotFoundPage } from './components/NotFoundPage';
 import {
   AmbientCursorGlow,
   EASE_OUT_EXPO,
@@ -23,12 +24,22 @@ import {
 } from './components/MotionPrimitives';
 import { PORTFOLIO_DATA } from './data/portfolioData';
 
+const isHomePath = (path: string) => {
+  const normalized = path.replace(/\/+$/, '') || '/';
+  return normalized === '/' || normalized === '/index.html';
+};
+
 export default function App() {
   // Default to light version as requested
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedPlaygroundId, setSelectedPlaygroundId] = useState<string | null>(null);
   const [showResume, setShowResume] = useState(false);
+
+  const isNotFound = !isHomePath(pathname);
 
   // Initialize theme from storage if user has an explicit preference
   useEffect(() => {
@@ -52,9 +63,10 @@ export default function App() {
     }
   }, [theme]);
 
-  // Sync modals with URL hash and browser Back / Forward navigation
+  // Sync modals & route path with URL hash and browser Back / Forward navigation
   useEffect(() => {
     const syncFromUrl = () => {
+      setPathname(window.location.pathname);
       const hash = window.location.hash;
       if (hash.startsWith('#project-')) {
         const pId = hash.replace('#project-', '');
@@ -135,11 +147,17 @@ export default function App() {
     (sectionId: string) => {
       const wasOverlayOpen =
         Boolean(selectedProjectId) || Boolean(selectedPlaygroundId) || showResume;
+      const wasNotFound = !isHomePath(window.location.pathname);
+
       setSelectedProjectId(null);
       setSelectedPlaygroundId(null);
       setShowResume(false);
       document.body.style.overflow = '';
-      if (
+
+      if (wasNotFound) {
+        window.history.pushState(null, '', `/#${sectionId}`);
+        setPathname('/');
+      } else if (
         window.location.hash.startsWith('#project-') ||
         window.location.hash.startsWith('#playground-')
       ) {
@@ -162,8 +180,8 @@ export default function App() {
         }
       };
 
-      if (wasOverlayOpen) {
-        requestAnimationFrame(scrollTarget);
+      if (wasOverlayOpen || wasNotFound) {
+        requestAnimationFrame(() => requestAnimationFrame(scrollTarget));
       } else {
         scrollTarget();
       }
@@ -178,18 +196,25 @@ export default function App() {
   const handleGoHome = useCallback(() => {
     const wasOverlayOpen =
       Boolean(selectedProjectId) || Boolean(selectedPlaygroundId) || showResume;
+    const wasNotFound = !isHomePath(window.location.pathname);
+
     setSelectedProjectId(null);
     setSelectedPlaygroundId(null);
     setShowResume(false);
     document.body.style.overflow = '';
-    if (window.location.hash) {
+
+    if (wasNotFound) {
+      window.history.pushState(null, '', '/');
+      setPathname('/');
+    } else if (window.location.hash) {
       window.history.replaceState(
         null,
         '',
         window.location.pathname + window.location.search
       );
     }
-    if (wasOverlayOpen) {
+
+    if (wasOverlayOpen || wasNotFound) {
       requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'auto' });
       });
@@ -213,64 +238,77 @@ export default function App() {
       <ScrollProgressBar theme={theme} />
       <AmbientCursorGlow theme={theme} />
 
-      {/* Header with Top Bar Contract */}
-      <Header
-        theme={theme}
-        onToggleTheme={() =>
-          setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
-        }
-        onOpenContact={scrollToContact}
-        onOpenResume={() => {
-          setSelectedProjectId(null);
-          setSelectedPlaygroundId(null);
-          setShowResume(true);
-        }}
-        onGoHome={handleGoHome}
-        onNavigateSection={handleNavigateSection}
-      />
-
-      <main className="relative z-[2]">
-        {/* Hero Section */}
-        <Hero theme={theme} onOpenContact={scrollToContact} />
-
-        {/* Selected Works Showcase */}
-        <ProjectShowcase
+      {/* Background page wrapper hidden from screen readers when modal overlays are active */}
+      <div aria-hidden={hasAnyModalOpen}>
+        {/* Header with Top Bar Contract */}
+        <Header
           theme={theme}
-          onSelectProject={handleSelectProject}
+          onToggleTheme={() =>
+            setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+          }
+          onOpenContact={scrollToContact}
+          onOpenResume={() => {
+            setSelectedProjectId(null);
+            setSelectedPlaygroundId(null);
+            setShowResume(true);
+          }}
+          onGoHome={handleGoHome}
+          onNavigateSection={handleNavigateSection}
         />
 
-        {/* Playground Visual Explorations */}
-        <PlaygroundSection
-          theme={theme}
-          onSelectPlaygroundItem={handleSelectPlayground}
-        />
+        <main className="relative z-[2]">
+          {isNotFound ? (
+            <NotFoundPage
+              theme={theme}
+              pathname={pathname}
+              onGoHome={handleGoHome}
+            />
+          ) : (
+            <>
+              {/* Hero Section */}
+              <Hero theme={theme} onOpenContact={scrollToContact} />
 
-        {/* Experience & Learning Journey */}
-        <ExperienceTimeline
-          theme={theme}
-          onSelectProject={handleSelectProject}
-        />
+              {/* Selected Works Showcase */}
+              <ProjectShowcase
+                theme={theme}
+                onSelectProject={handleSelectProject}
+              />
 
-        {/* About Martins */}
-        <AboutSection
+              {/* Playground Visual Explorations */}
+              <PlaygroundSection
+                theme={theme}
+                onSelectPlaygroundItem={handleSelectPlayground}
+              />
+
+              {/* Experience & Learning Journey */}
+              <ExperienceTimeline
+                theme={theme}
+                onSelectProject={handleSelectProject}
+              />
+
+              {/* About Martins */}
+              <AboutSection
+                theme={theme}
+                onOpenContact={scrollToContact}
+                onOpenResume={() => setShowResume(true)}
+              />
+
+              {/* Contact & Inquiries */}
+              <ContactSection theme={theme} />
+            </>
+          )}
+        </main>
+
+        {/* Footer */}
+        <Footer
           theme={theme}
           onOpenContact={scrollToContact}
-          onOpenResume={() => setShowResume(true)}
+          onGoHome={handleGoHome}
         />
-
-        {/* Contact & Inquiries */}
-        <ContactSection theme={theme} />
-      </main>
-
-      {/* Footer */}
-      <Footer
-        theme={theme}
-        onOpenContact={scrollToContact}
-        onGoHome={handleGoHome}
-      />
+      </div>
 
       {/* Spring Floating Back-to-Top Pill */}
-      <FloatingBackToTop theme={theme} hidden={hasAnyModalOpen} />
+      <FloatingBackToTop theme={theme} hidden={hasAnyModalOpen || isNotFound} />
 
       {/* Playground Lightbox rendered outside <main> stacking context at z-[100] */}
       <PlaygroundLightbox

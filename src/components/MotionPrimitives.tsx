@@ -475,6 +475,7 @@ export const FloatingBackToTop: React.FC<{
   hidden?: boolean;
 }> = ({ theme, hidden = false }) => {
   const [visible, setVisible] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -485,6 +486,20 @@ export const FloatingBackToTop: React.FC<{
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const footerEl = document.getElementById('site-footer');
+    if (!footerEl || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setFooterInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(footerEl);
+    return () => observer.disconnect();
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -493,7 +508,7 @@ export const FloatingBackToTop: React.FC<{
 
   return (
     <AnimatePresence>
-      {visible && !hidden && (
+      {visible && !hidden && !footerInView && (
         <motion.button
           type="button"
           onClick={scrollToTop}
@@ -504,7 +519,7 @@ export const FloatingBackToTop: React.FC<{
           whileHover={{ y: -2, scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           transition={{ type: 'spring', stiffness: 340, damping: 24 }}
-          className={`fixed bottom-6 right-5 sm:right-7 z-40 px-5 py-3 rounded-full border font-mono text-xs font-semibold tracking-wider backdrop-blur-md shadow-lg cursor-pointer transition-colors ${
+          className={`fixed bottom-6 right-5 sm:right-7 z-40 min-h-[44px] min-w-[44px] px-5 py-3 rounded-full border font-mono text-xs font-semibold tracking-wider backdrop-blur-md shadow-lg cursor-pointer transition-colors ${
             isLight
               ? 'bg-[#fef9ee]/95 hover:bg-[#1d1407] text-[#1d1407] hover:text-[#fffbf2] border-[#e6d2ab] hover:border-[#1d1407] shadow-[#1d1407]/10'
               : 'bg-[#1c150a]/95 hover:bg-[#fdf3de] text-[#fdf4e2] hover:text-[#1a1105] border-[#453318] hover:border-[#fdf3de] shadow-black/50'

@@ -20,18 +20,19 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'light', onGoHome }) => 
 
   return (
     <footer
-      className={`w-full border-t py-8 px-5 sm:px-8 md:px-12 lg:px-[90px] transition-colors duration-200 ${
+      id="site-footer"
+      className={`w-full border-t py-6 sm:py-8 px-5 sm:px-8 md:px-12 lg:px-[90px] transition-colors duration-200 ${
         isLight
           ? 'bg-[#fafaf9] border-zinc-200/80 text-zinc-500'
           : 'bg-[#08080a] border-zinc-800/80 text-zinc-400'
       }`}
     >
-      <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+      <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={scrollToTop}
-            className={`font-semibold transition-colors cursor-pointer ${
+            className={`min-h-[44px] px-1 py-2 font-semibold transition-colors cursor-pointer ${
               isLight
                 ? 'text-zinc-900 hover:text-amber-600'
                 : 'text-zinc-200 hover:text-amber-400'
@@ -48,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'light', onGoHome }) => 
         <button
           type="button"
           onClick={scrollToTop}
-          className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${
+          className={`inline-flex items-center justify-center gap-1 min-h-[44px] px-2 py-2 transition-colors cursor-pointer ${
             isLight ? 'hover:text-zinc-950' : 'hover:text-white'
           }`}
         >

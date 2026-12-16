@@ -218,7 +218,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   </h3>
 
                   <p
-                    className={`text-sm leading-relaxed line-clamp-2 ${
+                    className={`text-sm leading-relaxed ${
                       isLight ? 'text-zinc-600' : 'text-zinc-400'
                     }`}
                   >

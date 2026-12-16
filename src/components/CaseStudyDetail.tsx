@@ -235,9 +235,14 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
     </span>
   );
 
+  const dialogTitleId = `case-study-title-${project.id}`;
+
   return (
     <div
       ref={scrollContainerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={dialogTitleId}
       className={`fixed inset-0 z-50 overflow-y-auto transition-colors ${
         isLight ? 'bg-[#f4f5f6] text-zinc-800' : 'bg-[#09090b] text-[#B4B4BC]'
       }`}
@@ -324,7 +329,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className={`p-2.5 rounded-xl border transition-colors cursor-pointer ${
+              className={`min-h-[44px] min-w-[44px] p-2.5 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
                 isLight
                   ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] hover:border-[#cfa968] text-[#1d1407]'
                   : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] hover:border-[#6b4f24] text-[#fdf4e2]'
@@ -392,11 +397,12 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
               >
                 {project.category} · {project.year}
               </span>
-              <h1
+              <h2
+                id={dialogTitleId}
                 className={`text-4xl sm:text-5xl md:text-6xl font-black tracking-tight uppercase font-display text-balance ${headingClass}`}
               >
                 {project.title}
-              </h1>
+              </h2>
               <p className={`text-sm sm:text-base leading-relaxed ${isLight ? 'text-zinc-600' : 'text-[#B4B4BC]'}`}>
                 {project.tagline}
               </p>

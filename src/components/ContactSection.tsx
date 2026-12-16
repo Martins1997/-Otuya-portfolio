@@ -9,6 +9,8 @@ interface ContactSectionProps {
 }
 
 const WHATSAPP_DIRECT_URL = 'https://wa.me/2349039656267';
+// Replace with your Instagram profile URL (e.g. 'https://instagram.com/yourhandle')
+const INSTAGRAM_URL = 'https://instagram.com/';
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' }) => {
   const [copied, setCopied] = useState(false);
@@ -80,7 +82,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
   const socialLinks = [
     { label: 'LinkedIn', href: PORTFOLIO_DATA.personal.linkedin },
     { label: 'Behance', href: 'https://www.behance.net/martinsotuya' },
-    { label: 'Instagram', href: 'https://instagram.com' }
+    { label: 'Instagram', href: INSTAGRAM_URL }
   ];
 
   return (
@@ -187,7 +189,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={handleCopyEmail}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border text-xs font-sans font-medium transition-colors shrink-0 cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-lg border text-xs font-sans font-medium transition-colors shrink-0 cursor-pointer ${
                   isLight
                     ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                     : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'
@@ -197,12 +199,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
               >
                 {copied ? (
                   <>
-                    <Check className="w-3 h-3 text-emerald-500" />
+                    <Check className="w-3.5 h-3.5 text-emerald-500" />
                     <span>Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3" />
+                    <Copy className="w-3.5 h-3.5" />
                     <span>Copy</span>
                   </>
                 )}
@@ -211,7 +213,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
 
             {/* Social Links */}
             <div
-              className={`pt-4 border-t flex flex-wrap items-center gap-5 ${
+              className={`pt-3 border-t flex flex-wrap items-center gap-x-5 gap-y-1 ${
                 isLight ? 'border-zinc-200/80' : 'border-zinc-800/80'
               }`}
             >
@@ -223,7 +225,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                   rel="noopener noreferrer"
                   whileHover={{ y: -2 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                  className={`group inline-flex items-center gap-1 text-xs sm:text-sm font-medium transition-colors ${
+                  className={`group inline-flex items-center gap-1 min-h-[44px] px-1 py-2 text-xs sm:text-sm font-medium transition-colors ${
                     isLight
                       ? 'text-zinc-600 hover:text-zinc-950'
                       : 'text-zinc-400 hover:text-white'
@@ -339,6 +341,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                   >
                     <div>
                       <label
+                        htmlFor="contact-name"
                         className={`block font-mono text-[11px] mb-1.5 uppercase tracking-wider ${
                           isLight ? 'text-zinc-600' : 'text-zinc-400'
                         }`}
@@ -346,12 +349,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         Your Name
                       </label>
                       <input
+                        id="contact-name"
+                        name="name"
                         type="text"
                         required
+                        autoComplete="name"
                         placeholder="e.g. Sarah Jenkins"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                        onChange={(e) => {
+                          if (formError) setFormError(null);
+                          setFormData({ ...formData, name: e.target.value });
+                        }}
+                        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
                           isLight
                             ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-400'
                             : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-zinc-600'
@@ -361,6 +370,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
 
                     <div>
                       <label
+                        htmlFor="contact-email"
                         className={`block font-mono text-[11px] mb-1.5 uppercase tracking-wider ${
                           isLight ? 'text-zinc-600' : 'text-zinc-400'
                         }`}
@@ -368,12 +378,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         Your Email Address
                       </label>
                       <input
+                        id="contact-email"
+                        name="email"
                         type="email"
                         required
+                        autoComplete="email"
                         placeholder="e.g. sarah@venture.com"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                        onChange={(e) => {
+                          if (formError) setFormError(null);
+                          setFormData({ ...formData, email: e.target.value });
+                        }}
+                        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
                           isLight
                             ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-400'
                             : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-zinc-600'
@@ -383,6 +399,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
 
                     <div>
                       <label
+                        htmlFor="contact-message"
                         className={`block font-mono text-[11px] mb-1.5 uppercase tracking-wider ${
                           isLight ? 'text-zinc-600' : 'text-zinc-400'
                         }`}
@@ -390,6 +407,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         Brief Message or Scope
                       </label>
                       <textarea
+                        id="contact-message"
+                        name="message"
                         required
                         rows={4}
                         placeholder="Tell me a bit about what you're building, the timeline, or what you're looking for in a designer..."

@@ -101,9 +101,9 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="w-full px-5 sm:px-8 md:px-12 lg:px-[90px] h-[68px] md:h-[72px] flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Clean Wordmark on the left (mobile + desktop) */}
           <a
-            href="#home"
+            href="/"
             onClick={handleLogoClick}
-            className={`text-lg font-bold tracking-tight font-display whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            className={`inline-flex items-center min-h-[44px] text-lg font-bold tracking-tight font-display whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               isLight
                 ? 'text-zinc-950 hover:text-amber-600'
                 : 'text-white hover:text-amber-400'
@@ -173,7 +173,7 @@ export const Header: React.FC<HeaderProps> = ({
               whileTap={{ scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
               aria-label={`Switch to ${isLight ? 'dark' : 'light'} mode`}
-              className={`w-10 h-10 md:w-auto md:h-auto md:p-3 rounded-full md:rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-11 h-11 min-w-[44px] min-h-[44px] md:w-auto md:h-auto md:p-3 rounded-full md:rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
                 isLight
                   ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] hover:border-[#cfa968] text-[#1d1407]'
                   : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] hover:border-[#6b4f24] text-[#fdf4e2] hover:text-[#fffaf0]'
@@ -209,13 +209,17 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile-only right-aligned circular Hamburger button */}
             <motion.button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              onClick={() => setMobileMenuOpen(true)}
               whileTap={{ scale: 0.93 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-menu"
-              className={`md:hidden w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              aria-hidden={mobileMenuOpen}
+              tabIndex={mobileMenuOpen ? -1 : 0}
+              className={`md:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                mobileMenuOpen ? 'pointer-events-none opacity-0' : ''
+              } ${
                 isLight
                   ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                   : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'
@@ -343,7 +347,7 @@ export const Header: React.FC<HeaderProps> = ({
                       : 'bg-[#1c150a]/85 hover:bg-[#2b200f] border-[#453318]/90 text-[#fdf4e2]'
                   }`}
                 >
-                  <span>View Resumé</span>
+                  <span>View Resume</span>
                   <ArrowUpRight
                     className={`w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                       isLight ? 'text-amber-700' : 'text-amber-400'
@@ -364,7 +368,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className={`w-full px-5 py-4 rounded-2xl border flex items-center justify-between transition-colors cursor-pointer ${
+                className={`w-full min-h-[52px] px-5 py-4 rounded-2xl border flex items-center justify-between transition-colors cursor-pointer ${
                   isLight
                     ? 'bg-[#fef9ee]/85 hover:bg-[#f8ebd0] border-[#e6d2ab]/90 text-[#1d1407]'
                     : 'bg-[#1c150a]/85 hover:bg-[#2b200f] border-[#453318]/90 text-[#fdf4e2]'
@@ -398,7 +402,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   setTimeout(onOpenContact, 140);
                 }}
-                className={`w-full py-4 px-6 rounded-full font-mono text-xs sm:text-sm font-bold tracking-[0.12em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm ${
+                className={`w-full min-h-[52px] py-4 px-6 rounded-full font-mono text-xs sm:text-sm font-bold tracking-[0.12em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm ${
                   isLight
                     ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2] shadow-[#1d1407]/15'
                     : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105] shadow-[#fdf3de]/10'
@@ -411,15 +415,15 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Secondary Download Resume Action */}
               <a
                 href={PORTFOLIO_DATA.personal.resumeUrl}
-                download="Otuya_Martins_Resume.txt"
+                download="Otuya_Martins_Resume.pdf"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`w-full py-4 px-6 rounded-2xl border text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors ${
+                className={`w-full min-h-[52px] py-4 px-6 rounded-2xl border text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors ${
                   isLight
                     ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                     : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'
                 }`}
               >
-                <span>Download Resumé</span>
+                <span>Download Resume</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
             </motion.div>

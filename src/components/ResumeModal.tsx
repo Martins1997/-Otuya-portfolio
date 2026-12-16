@@ -12,7 +12,7 @@ const EXPERIENCE_ENTRIES = [
   {
     role: 'Freelance Product Designer (UI/UX)',
     company: 'Freelance',
-    meta: 'Apr 2026 · Remote',
+    meta: 'Apr 2026 – Present · Remote',
     summary:
       'Designed and delivered responsive web and mobile experiences, focusing on usability and consistency to enhance product appeal and functionality for diverse clients.',
     bullets: [
@@ -107,7 +107,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Design Tools',
-    items: 'Figma, FigJam, Google Forms, and Sheets',
+    items: 'Figma, FigJam, Google Forms, Google Sheets',
   },
 ];
 
@@ -142,59 +142,61 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Otuya Martins Resume"
-      className={`fixed inset-0 z-50 overflow-y-auto backdrop-blur-xl transition-colors ${
+      aria-labelledby="resume-modal-title"
+      onClick={onClose}
+      className={`fixed inset-0 z-[90] overflow-y-auto backdrop-blur-xl transition-colors ${
         isLight ? 'bg-[#fafaf9]/95 text-zinc-800' : 'bg-[#09090b]/95 text-zinc-200'
       }`}
     >
       {/* Sticky Top Action Bar */}
       <div
-        className={`sticky top-0 z-40 backdrop-blur-md border-b px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 print:hidden ${
+        onClick={(e) => e.stopPropagation()}
+        className={`sticky top-0 z-40 backdrop-blur-md border-b px-4 md:px-8 py-3 flex items-center justify-between gap-3 print:hidden ${
           isLight
             ? 'bg-[#fafaf9]/90 border-zinc-200'
             : 'bg-[#09090b]/90 border-zinc-800/80'
         }`}
       >
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-mono">
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-mono min-w-0">
           <span className={isLight ? 'text-zinc-950 font-semibold' : 'text-white font-semibold'}>
-            Resume / CV
+            Resume
           </span>
           <span className={isLight ? 'text-zinc-300' : 'text-zinc-700'}>·</span>
-          <span className={isLight ? 'text-zinc-500' : 'text-zinc-400'}>Otuya Martins</span>
+          <span className={`truncate ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>Otuya Martins</span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => window.print()}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
               isLight
                 ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] hover:border-[#cfa968] text-[#1d1407]'
                 : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] hover:border-[#6b4f24] text-[#fdf4e2]'
             }`}
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Print / PDF</span>
+            <Printer className="w-4 h-4" />
+            <span className="hidden sm:inline">Print</span>
           </button>
 
           <a
             href={PORTFOLIO_DATA.personal.resumeUrl}
-            download="Otuya_Martins_Resume.txt"
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+            download="Otuya_Martins_Resume.pdf"
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
               isLight
                 ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2]'
                 : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105]'
             }`}
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download CV</span>
+            <Download className="w-4 h-4" />
+            <span>Download Resume</span>
           </a>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close resume"
-            className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+            className={`min-h-[44px] min-w-[44px] p-2.5 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
               isLight
                 ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] hover:border-[#cfa968] text-[#1d1407]'
                 : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] hover:border-[#6b4f24] text-[#fdf4e2]'
@@ -210,6 +212,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(e) => e.stopPropagation()}
         className="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-14"
       >
         <article
@@ -226,13 +229,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
             }`}
           >
             <div>
-              <h1
+              <h2
+                id="resume-modal-title"
                 className={`text-3xl sm:text-4xl font-extrabold font-display tracking-tight ${
                   isLight ? 'text-zinc-950' : 'text-white'
                 }`}
               >
                 OTUYA MARTINS
-              </h1>
+              </h2>
               <p
                 className={`text-base sm:text-lg font-medium mt-1 ${
                   isLight ? 'text-amber-700' : 'text-amber-400'
@@ -247,22 +251,22 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
                 isLight ? 'text-zinc-600' : 'text-zinc-400'
               }`}
             >
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 py-1">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
                 Lagos, NG
               </span>
               <a
                 href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-                className={`inline-flex items-center gap-1.5 transition-colors ${
+                className={`inline-flex items-center gap-1.5 py-1 transition-colors ${
                   isLight ? 'hover:text-zinc-950' : 'hover:text-white'
                 }`}
               >
                 <Mail className="w-3.5 h-3.5 shrink-0" />
-                Martinsotuya1997@gmail.com
+                martinsotuya1997@gmail.com
               </a>
               <a
                 href="tel:+2349039656267"
-                className={`inline-flex items-center gap-1.5 transition-colors ${
+                className={`inline-flex items-center gap-1.5 py-1 transition-colors ${
                   isLight ? 'hover:text-zinc-950' : 'hover:text-white'
                 }`}
               >
@@ -272,8 +276,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
               <a
                 href={PORTFOLIO_DATA.personal.linkedin}
                 target="_blank"
-                rel="noreferrer"
-                className={`inline-flex items-center gap-1.5 transition-colors ${
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 py-1 transition-colors ${
                   isLight ? 'hover:text-zinc-950' : 'hover:text-white'
                 }`}
               >
@@ -285,13 +289,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
 
           {/* About */}
           <section className="space-y-3">
-            <h2
+            <h3
               className={`text-xs font-mono uppercase tracking-wider font-semibold ${
                 isLight ? 'text-zinc-500' : 'text-zinc-400'
               }`}
             >
               About
-            </h2>
+            </h3>
             <p
               className={`text-sm leading-relaxed ${
                 isLight ? 'text-zinc-700' : 'text-zinc-300'
@@ -302,9 +306,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ theme = 'light', onClo
               mobile platforms. Proven ability to drive product success through comprehensive UX
               research, wireframing, prototyping, and cross-functional collaboration, consistently
               improving user satisfaction and achieving measurable business outcomes. Adept at
-              leveraging tools like Figma, FigJam, forms, and Sheets to deliver scalable,
-              accessible, and visually engaging solutions that enhance engagement and streamline
-              user flows.
+              leveraging tools like Figma, FigJam, Google Forms, and Google Sheets to deliver
+              scalable, accessible, and visually engaging solutions that enhance engagement and
+              streamline user flows.
             </p>
           </section>
 
