@@ -189,7 +189,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={handleCopyEmail}
-                className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-lg border text-xs font-sans font-medium transition-colors shrink-0 cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-lg border text-xs font-sans font-medium transition-colors shrink-0 cursor-pointer whitespace-nowrap ${
                   isLight
                     ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                     : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'
@@ -302,7 +302,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         rel="noopener noreferrer"
                         whileHover={{ y: -2, scale: 1.02 }}
                         whileTap={{ scale: 0.97 }}
-                        className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm transition-colors shadow-sm ${
+                        className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm transition-colors shadow-sm whitespace-nowrap ${
                           isLight
                             ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2]'
                             : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105]'
@@ -360,10 +360,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                           if (formError) setFormError(null);
                           setFormData({ ...formData, name: e.target.value });
                         }}
-                        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border transition-colors ${
                           isLight
-                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-400'
-                            : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-zinc-600'
+                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-amber-600/70'
+                            : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-amber-400/70'
                         }`}
                       />
                     </div>
@@ -389,10 +389,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                           if (formError) setFormError(null);
                           setFormData({ ...formData, email: e.target.value });
                         }}
-                        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border transition-colors ${
                           isLight
-                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-400'
-                            : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-zinc-600'
+                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-amber-600/70'
+                            : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-amber-400/70'
                         }`}
                       />
                     </div>
@@ -417,10 +417,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                           if (formError) setFormError(null);
                           setFormData({ ...formData, message: e.target.value });
                         }}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none resize-none ${
+                        className={`w-full px-3.5 py-2.5 rounded-xl border transition-colors resize-none ${
                           isLight
-                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-400'
-                            : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-zinc-600'
+                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-amber-600/70'
+                            : 'bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-amber-400/70'
                         }`}
                       />
                     </div>
@@ -443,13 +443,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                       whileHover={{ y: -2, scale: 1.01 }}
                       whileTap={{ scale: 0.98 }}
                       transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                      className={`w-full py-4 px-6 rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2.5 cursor-pointer shadow-sm ${
+                      className={`w-full py-4 px-6 rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap ${
                         isLight
                           ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2] shadow-[#1d1407]/15'
                           : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105] shadow-[#fdf3de]/10'
                       }`}
                     >
-                      <Send className="w-4 h-4" />
+                      <Send className="w-4 h-4 shrink-0" />
                       <span>Send Message to Martins</span>
                     </motion.button>
                   </motion.form>

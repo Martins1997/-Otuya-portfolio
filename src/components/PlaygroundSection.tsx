@@ -163,7 +163,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
                       openLightboxFor(item);
                     }
                   }}
-                  className="flex flex-col flex-1 focus:outline-none"
+                  className={`flex flex-col flex-1 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset ${
+                    isLight ? 'focus-visible:ring-amber-700' : 'focus-visible:ring-amber-400'
+                  }`}
                 >
                   {/* Media Frame */}
                   <div
@@ -473,7 +475,7 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
                   <button
                     type="button"
                     onClick={() => setFitOverview((prev) => !prev)}
-                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       isLight
                         ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                         : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'
@@ -497,7 +499,7 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Close modal"
-                  className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 shadow-sm ${
+                  className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 shadow-sm whitespace-nowrap ${
                     isLight
                       ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2]'
                       : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105]'
@@ -596,7 +598,7 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
                         inspectableItems.length;
                       onSelectItem(inspectableItems[prevIdx].id);
                     }}
-                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       isLight
                         ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                         : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'
@@ -612,7 +614,7 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
                         (activeIndex + 1) % inspectableItems.length;
                       onSelectItem(inspectableItems[nextIdx].id);
                     }}
-                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       isLight
                         ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                         : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'

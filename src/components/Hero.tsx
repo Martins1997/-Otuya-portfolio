@@ -181,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({ theme = 'light', onOpenContact }) =>
   return (
     <section
       id="home"
-      className="relative pt-12 pb-20 md:pt-16 md:pb-24 lg:pt-0 lg:pb-28 overflow-hidden"
+      className="relative min-h-[100svh] pt-12 pb-20 md:pt-16 md:pb-24 lg:pt-0 lg:pb-28 overflow-hidden"
     >
       {/* Interactive WebGL Simplex-Noise Fluid Shader Backdrop */}
       <AmbientShaderBackground theme={theme} />
@@ -316,8 +316,8 @@ export const Hero: React.FC<HeroProps> = ({ theme = 'light', onOpenContact }) =>
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT_EXPO }}
-                className={`text-lg sm:text-xl max-w-2xl font-light leading-relaxed pt-2 ${
-                  isLight ? 'text-zinc-600' : 'text-zinc-400'
+                className={`text-lg sm:text-xl max-w-2xl font-normal leading-relaxed pt-2 ${
+                  isLight ? 'text-zinc-700' : 'text-zinc-300'
                 }`}
               >
                 Product designer with a head for Mathematics and a heart for people. I help teams turn complex ideas and cluttered workflows into calm, human-centred products.

@@ -402,14 +402,14 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   setTimeout(onOpenContact, 140);
                 }}
-                className={`w-full min-h-[52px] py-4 px-6 rounded-full font-mono text-xs sm:text-sm font-bold tracking-[0.12em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm ${
+                className={`w-full min-h-[52px] py-4 px-6 rounded-full font-mono text-xs sm:text-sm font-bold tracking-[0.12em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm whitespace-nowrap ${
                   isLight
                     ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2] shadow-[#1d1407]/15'
                     : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105] shadow-[#fdf3de]/10'
                 }`}
               >
                 <span>LET’S TALK</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </motion.button>
 
               {/* Secondary Download Resume Action */}
@@ -417,7 +417,7 @@ export const Header: React.FC<HeaderProps> = ({
                 href={PORTFOLIO_DATA.personal.resumeUrl}
                 download="Otuya_Martins_Resume.pdf"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`w-full min-h-[52px] py-4 px-6 rounded-2xl border text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors ${
+                className={`w-full min-h-[52px] py-4 px-6 rounded-2xl border text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                   isLight
                     ? 'bg-[#fef9ee] hover:bg-[#f8ebd0] border-[#e6d2ab] text-[#1d1407]'
                     : 'bg-[#1c150a] hover:bg-[#2b200f] border-[#453318] text-[#fdf4e2]'

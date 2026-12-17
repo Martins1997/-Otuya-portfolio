@@ -18,7 +18,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
   return (
     <section
-      className={`relative min-h-[calc(100vh-148px)] flex items-center justify-center px-5 sm:px-8 md:px-12 lg:px-[90px] py-20 overflow-hidden transition-colors duration-200 ${
+      className={`relative min-h-[calc(100svh-148px)] flex items-center justify-center px-5 sm:px-8 md:px-12 lg:px-[90px] py-20 overflow-hidden transition-colors duration-200 ${
         isLight
           ? 'bg-[#fafaf9] text-zinc-900 bg-grid-pattern-light'
           : 'bg-[#09090b] text-zinc-100 bg-grid-pattern'
@@ -80,7 +80,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className={`inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl text-sm font-semibold transition-colors shadow-sm cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl text-sm font-semibold transition-colors shadow-sm cursor-pointer whitespace-nowrap ${
               isLight
                 ? 'bg-[#1d1407] hover:bg-[#31210b] text-[#fffbf2] shadow-[#1d1407]/15'
                 : 'bg-[#fdf3de] hover:bg-[#f9e5bc] text-[#1a1105] shadow-[#fdf3de]/10'

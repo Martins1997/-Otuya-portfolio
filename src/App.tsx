@@ -228,7 +228,7 @@ export default function App() {
 
   return (
     <div
-      className={`relative min-h-screen transition-colors duration-200 ${
+      className={`relative min-h-[100svh] transition-colors duration-200 ${
         theme === 'light'
           ? 'bg-[#fafaf9] text-[#18181b]'
           : 'bg-[#09090b] text-[#f4f4f5]'

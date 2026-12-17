@@ -91,7 +91,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 onClick={onOpenResume}
-                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors cursor-pointer ${
+                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   isLight
                     ? 'text-zinc-600 hover:text-zinc-950'
                     : 'text-zinc-400 hover:text-white'
@@ -107,7 +107,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 rel="noopener noreferrer"
                 whileHover={{ y: -2 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors ${
+                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors whitespace-nowrap ${
                   isLight
                     ? 'text-zinc-600 hover:text-zinc-950'
                     : 'text-zinc-400 hover:text-white'
@@ -121,7 +121,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 href={`mailto:${PORTFOLIO_DATA.personal.email}`}
                 whileHover={{ y: -2 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors ${
+                className={`group inline-flex items-center gap-1.5 min-h-[44px] px-1 py-2 text-base sm:text-lg font-medium transition-colors whitespace-nowrap ${
                   isLight
                     ? 'text-zinc-600 hover:text-zinc-950'
                     : 'text-zinc-400 hover:text-white'

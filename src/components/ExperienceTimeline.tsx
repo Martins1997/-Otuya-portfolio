@@ -129,7 +129,9 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
                     type="button"
                     onClick={() => toggleExpand(idx)}
                     aria-expanded={isExpanded}
-                    className="w-full p-5 sm:p-6 text-left flex items-start sm:items-center justify-between gap-4 cursor-pointer"
+                    className={`w-full p-5 sm:p-6 text-left flex items-start sm:items-center justify-between gap-4 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset ${
+                      isLight ? 'focus-visible:ring-amber-700' : 'focus-visible:ring-amber-400'
+                    }`}
                   >
                     <div className="flex items-start sm:items-center gap-4">
                       <div className={`p-2.5 rounded-xl shrink-0 border ${
