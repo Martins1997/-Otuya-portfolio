@@ -58,7 +58,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
           tiltRangeX={2}
           tiltRangeY={2.5}
           hoverLift={-3}
-          className={`group mb-16 p-6 sm:p-8 md:p-10 rounded-3xl border transition-colors duration-200 overflow-hidden ${
+          className={`group mb-8 p-6 sm:p-8 md:p-10 rounded-3xl border transition-colors duration-200 overflow-hidden ${
             isLight 
               ? 'bg-white border-zinc-200/90 shadow-sm hover:shadow-md' 
               : 'bg-zinc-900/40 border-zinc-800 hover:border-zinc-700/80'

@@ -182,49 +182,43 @@ export const HeroProfileBadge: React.FC<HeroProfileBadgeProps> = ({
             </span>
           </div>
 
-          {/* Crisp, Unobstructed Full-Width Vertical Portrait (Zero Haze, Blur, or Scale) */}
+          {/* Crisp, Unobstructed Full-Width Vertical Portrait with Smooth Bottom Eased Scrim */}
           <div className="relative w-full aspect-[4/5] overflow-hidden">
             <img
               src="/assets/aistudio/image_ea10104c.png"
               alt="Otuya Martins — Product Designer"
               className="w-full h-full object-cover object-top block"
             />
-          </div>
 
-          {/* Transparent Bottom Identity Block (High-Contrast Theme Text) */}
-          <div className="relative z-10 px-6 py-4 text-center flex flex-col items-center bg-transparent">
-            <h2
-              className={`text-xl sm:text-[23px] font-bold font-display tracking-tight leading-tight ${
-                isLight ? 'text-zinc-950' : 'text-white'
-              }`}
-            >
-              Otuya Martins
-            </h2>
-            <p
-              className={`text-sm font-normal mt-0.5 ${
-                isLight ? 'text-zinc-600' : 'text-zinc-300'
-              }`}
-            >
-              Product Designer
-            </p>
+            {/* Smooth Warm Obsidian Multi-Stop Eased Bottom Gradient Scrim */}
             <div
-              className={`mt-2 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium ${
-                isLight ? 'text-emerald-700' : 'text-emerald-400'
-              }`}
-            >
-              <MapPin
-                className={`w-3.5 h-3.5 shrink-0 ${
-                  isLight ? 'fill-emerald-600/15' : 'fill-emerald-400/20'
-                }`}
-              />
-              <span>Lagos, Nigeria</span>
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(12, 10, 9, 0.78) 0%, rgba(12, 10, 9, 0.50) 18%, rgba(12, 10, 9, 0.22) 34%, rgba(12, 10, 9, 0.06) 46%, rgba(12, 10, 9, 0) 56%)',
+              }}
+            />
+
+            {/* Transparent Bottom Identity Overlay (Crisp Off-White Text) */}
+            <div className="absolute inset-x-0 bottom-0 z-20 px-6 pb-5 pt-6 text-center flex flex-col items-center bg-transparent">
+              <h2 className="text-xl sm:text-[23px] font-bold font-display tracking-tight leading-tight text-[#fafaf9]">
+                Otuya Martins
+              </h2>
+              <p className="text-sm font-normal mt-0.5 text-zinc-200">
+                Product Designer
+              </p>
+              <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-emerald-300">
+                <MapPin className="w-3.5 h-3.5 shrink-0 fill-emerald-400/20" />
+                <span>Lagos, Nigeria</span>
+              </div>
             </div>
           </div>
 
           {/* Subtle Inset Edge Rim Accent */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ${
+            className={`pointer-events-none absolute inset-0 z-20 rounded-[28px] ring-1 ring-inset ${
               isLight ? 'ring-black/5' : 'ring-white/15'
             }`}
             style={{

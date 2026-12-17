@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import {
   motion,
   useMotionValue,
@@ -64,71 +64,171 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       isLight ? 'border-zinc-200/80 bg-[#f5f5f4]' : 'border-zinc-800/80 bg-[#0c0d12]'
     }`}>
       <div className="w-full px-5 sm:px-8 md:px-12 lg:px-[90px]">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: High-Resolution Portrait Mirroring Hero Motion & Framing */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
+          {/* Left Column: Hanging ID-Card Portrait Matching Narrative Column Height on Desktop */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.75, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="md:col-span-5 flex justify-center md:justify-start"
+            className="lg:col-span-5 h-full flex flex-col items-center lg:items-start"
           >
-            <motion.div
-              style={{
-                transformOrigin: 'top center',
-                rotate: shouldReduceMotion ? 0 : swayRotate,
-              }}
-              className="w-full max-w-[320px] md:max-w-[360px]"
-            >
-              <motion.div
-                onMouseMove={handleMouseMove}
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : {
-                        y: hovered ? -3 : 0,
-                      }
-                }
-                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                style={
-                  shouldReduceMotion
-                    ? undefined
-                    : {
-                        rotateX,
-                        rotateY,
-                        transformPerspective: 950,
-                      }
-                }
-                tabIndex={0}
-                className={`group relative w-full aspect-[4/5] rounded-[28px] border overflow-hidden transition-shadow duration-300 select-none ${
-                  isLight
-                    ? 'bg-zinc-100 border-zinc-900/12 shadow-[0_24px_56px_-16px_rgba(24,24,27,0.16),0_0_0_1px_rgba(16,185,129,0.14)]'
-                    : 'bg-zinc-900 border-emerald-400/30 shadow-[0_32px_72px_-12px_rgba(0,0,0,0.85),0_0_40px_-10px_rgba(52,211,153,0.22)]'
-                }`}
+            <div className="w-full max-w-[320px] lg:max-w-[360px] h-full flex flex-col items-center justify-end select-none">
+              {/* Subtle Horizontal Anchor Rail at Top Origin */}
+              <div
+                aria-hidden="true"
+                className="relative z-30 flex flex-col items-center pointer-events-none shrink-0"
               >
-                <img
-                  src="/assets/aistudio/image_ea10104c.png"
-                  alt="Otuya Martins — Product Designer"
-                  loading="lazy"
-                  className="w-full h-full block object-cover object-top grayscale group-hover:grayscale-0 group-focus-within:grayscale-0 group-active:grayscale-0 transition-[filter] duration-500 ease-out"
+                <div
+                  className={`w-28 h-[7px] rounded-full border shadow-sm ${
+                    isLight
+                      ? 'bg-gradient-to-b from-zinc-200 via-zinc-300 to-zinc-400 border-zinc-400/60 shadow-zinc-900/10'
+                      : 'bg-gradient-to-b from-zinc-600 via-zinc-700 to-zinc-800 border-white/15 shadow-black/60'
+                  }`}
                 />
+                <div
+                  className={`w-16 h-[3px] -mt-[1px] rounded-b-full ${
+                    isLight ? 'bg-zinc-400/70' : 'bg-zinc-900/90'
+                  }`}
+                />
+              </div>
 
-                {/* Matching Subtle Inset Edge Rim Accent (Zero Haze Over Portrait) */}
+              {/* Hanging Assembly Pivoting Naturally from the Top Anchor */}
+              <motion.div
+                style={{
+                  transformOrigin: 'top center',
+                  rotate: shouldReduceMotion ? 0 : swayRotate,
+                }}
+                className="w-full flex-1 flex flex-col items-center justify-end -mt-[2px]"
+              >
+                {/* Matching Woven Lanyard Strap + Brushed Chrome Clasp */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ${
-                    isLight ? 'ring-black/5' : 'ring-white/15'
+                  className="relative z-20 flex flex-col items-center lg:flex-1 -mb-5 pointer-events-none"
+                >
+                  {/* Dynamic Woven Ribbon Strap (Compact h-10 on Mobile/Tablet, Flex-1 on Desktop) */}
+                  <div
+                    className="relative w-[52px] h-10 lg:h-auto lg:flex-1 lg:min-h-[48px] overflow-hidden shadow-[0_12px_24px_-8px_rgba(0,0,0,0.6)] border-x border-white/10"
+                    style={{
+                      backgroundColor: '#141517',
+                      backgroundImage:
+                        'repeating-linear-gradient(135deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 1.5px, transparent 1.5px, transparent 4px), linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(255,255,255,0.06) 24%, rgba(255,255,255,0.03) 50%, rgba(0,0,0,0.45) 100%)',
+                    }}
+                  >
+                    {/* Subtle top edge fold shadow */}
+                    <div className="absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-black/50 to-transparent" />
+
+                    {/* Crisp Geometric "M" Monogram woven onto strap */}
+                    <div className="absolute inset-x-0 bottom-3 lg:bottom-6 flex items-center justify-center">
+                      <svg
+                        viewBox="0 0 36 26"
+                        className="w-5 h-3.5 lg:w-7 lg:h-5 text-zinc-300/80 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]"
+                        fill="currentColor"
+                      >
+                        <path d="M3 23V3h6.4l8.6 11.4L26.6 3H33v20h-5.6V11.2L18 23h-0.1L8.6 11.2V23H3z" />
+                      </svg>
+                    </div>
+
+                    {/* Horizontal stitched hem near clip fold */}
+                    <div className="absolute inset-x-1.5 bottom-1.5 lg:bottom-2.5 border-t border-dashed border-white/20" />
+                  </div>
+
+                  {/* Metallic Wire Loop + Brushed Chrome Clasp */}
+                  <div className="relative flex flex-col items-center -mt-1 shrink-0">
+                    {/* Wire bail loop */}
+                    <div className="w-11 h-5 rounded-md border-[2.5px] border-zinc-300/85 bg-transparent shadow-[0_2px_6px_rgba(0,0,0,0.55)]" />
+                    {/* Brushed metal clamp body */}
+                    <div className="relative -mt-2.5 w-8 h-9 rounded-md bg-gradient-to-b from-zinc-200 via-zinc-400 to-zinc-700 border border-white/30 shadow-[0_6px_14px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.75)] flex items-center justify-center">
+                      <div className="w-[22px] h-[22px] rounded-[3px] bg-gradient-to-b from-zinc-500/40 via-zinc-700/50 to-zinc-900/70 border border-white/15" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Interactive 3D Portrait ID Card (Natural aspect-[4/5], Never Stretched) */}
+                <motion.div
+                  onMouseMove={handleMouseMove}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                  animate={
+                    shouldReduceMotion
+                      ? undefined
+                      : {
+                          y: hovered ? -3 : 0,
+                        }
+                  }
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  style={
+                    shouldReduceMotion
+                      ? undefined
+                      : {
+                          rotateX,
+                          rotateY,
+                          transformPerspective: 950,
+                        }
+                  }
+                  tabIndex={0}
+                  className={`group relative w-full shrink-0 aspect-[4/5] rounded-[28px] border overflow-hidden transition-shadow duration-300 select-none ${
+                    isLight
+                      ? 'bg-zinc-100 border-zinc-900/12 shadow-[0_24px_56px_-16px_rgba(24,24,27,0.16),0_0_0_1px_rgba(16,185,129,0.14)]'
+                      : 'bg-zinc-900 border-emerald-400/30 shadow-[0_32px_72px_-12px_rgba(0,0,0,0.85),0_0_40px_-10px_rgba(52,211,153,0.22)]'
                   }`}
-                  style={{
-                    boxShadow: isLight
-                      ? 'inset 0 1px 0 rgba(255, 255, 255, 0.7)'
-                      : 'inset 0 1px 0 rgba(110, 231, 183, 0.35), inset -1px 0 18px rgba(52, 211, 153, 0.14)',
-                  }}
-                />
+                >
+                  {/* Matching Top Badge Punch-Hole Slot Detail */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-20 w-14 h-3 rounded-full border shadow-inner ${
+                      isLight
+                        ? 'bg-[#f5f5f4] border-zinc-400/70'
+                        : 'bg-[#0c0d12] border-white/15'
+                    }`}
+                  />
+
+                  <img
+                    src="/assets/aistudio/image_ea10104c.png"
+                    alt="Otuya Martins — Product Designer"
+                    loading="lazy"
+                    className="w-full h-full block object-cover object-top grayscale group-hover:grayscale-0 group-focus-within:grayscale-0 group-active:grayscale-0 transition-[filter] duration-500 ease-out"
+                  />
+
+                  {/* Smooth Warm Obsidian Multi-Stop Eased Bottom Gradient Scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(12, 10, 9, 0.78) 0%, rgba(12, 10, 9, 0.50) 18%, rgba(12, 10, 9, 0.22) 34%, rgba(12, 10, 9, 0.06) 46%, rgba(12, 10, 9, 0) 56%)',
+                    }}
+                  />
+
+                  {/* Transparent Bottom Identity Overlay (Crisp Off-White Text) */}
+                  <div className="absolute inset-x-0 bottom-0 z-20 px-6 pb-5 pt-6 text-center flex flex-col items-center bg-transparent">
+                    <p className="text-xl sm:text-[22px] font-bold font-display tracking-tight leading-tight text-[#fafaf9]">
+                      Otuya Martins
+                    </p>
+                    <p className="text-sm font-normal mt-0.5 text-zinc-200">
+                      Product Designer
+                    </p>
+                    <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-emerald-300">
+                      <MapPin className="w-3.5 h-3.5 shrink-0 fill-emerald-400/20" />
+                      <span>Lagos, Nigeria</span>
+                    </div>
+                  </div>
+
+                  {/* Matching Subtle Inset Edge Rim Accent (Zero Haze Over Portrait) */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 z-20 rounded-[28px] ring-1 ring-inset ${
+                      isLight ? 'ring-black/5' : 'ring-white/15'
+                    }`}
+                    style={{
+                      boxShadow: isLight
+                        ? 'inset 0 1px 0 rgba(255, 255, 255, 0.7)'
+                        : 'inset 0 1px 0 rgba(110, 231, 183, 0.35), inset -1px 0 18px rgba(52, 211, 153, 0.14)',
+                    }}
+                  />
+                </motion.div>
               </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Right Column: Narrative */}
@@ -138,7 +238,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT_EXPO }}
-            className="md:col-span-7 space-y-6 scroll-mt-24"
+            className="lg:col-span-7 space-y-6 scroll-mt-24"
           >
             <div className={`flex items-center gap-2 text-xs font-mono uppercase tracking-wider ${
               isLight ? 'text-zinc-500' : 'text-zinc-400'
