@@ -9,13 +9,65 @@ import {
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { PORTFOLIO_DATA, PlaygroundItem } from '../data/portfolioData';
+import { PORTFOLIO_DATA, PlaygroundItem, PlaygroundScreen } from '../data/portfolioData';
 import { EASE_OUT_EXPO, TiltSpotlightCard } from './MotionPrimitives';
 
 interface PlaygroundSectionProps {
   theme?: 'dark' | 'light';
   onSelectPlaygroundItem: (itemId: string) => void;
 }
+
+interface AndroidMockupFrameProps {
+  screen: PlaygroundScreen;
+  variant?: 'default' | 'compact' | 'thumbnail';
+  loading?: 'eager' | 'lazy';
+}
+
+const AndroidMockupFrame: React.FC<AndroidMockupFrameProps> = ({
+  screen,
+  variant = 'default',
+  loading = 'eager',
+}) => {
+  const outerClass =
+    variant === 'thumbnail'
+      ? 'h-full aspect-[9/19.5] shrink-0 p-[5px] rounded-[18px] bg-[#18181B] ring-1 ring-white/15 shadow-2xl select-none'
+      : variant === 'compact'
+        ? 'w-full aspect-[9/19.5] p-[5px] sm:p-[6px] rounded-[22px] sm:rounded-[24px] bg-[#18181B] ring-1 ring-white/15 shadow-2xl select-none'
+        : 'w-[220px] sm:w-[240px] aspect-[9/19.5] shrink-0 p-[6px] rounded-[28px] bg-[#18181B] ring-1 ring-white/15 shadow-2xl select-none';
+
+  const screenClass =
+    variant === 'thumbnail'
+      ? 'relative w-full h-full rounded-[13px] overflow-hidden bg-zinc-950'
+      : variant === 'compact'
+        ? 'relative w-full h-full rounded-[17px] sm:rounded-[18px] overflow-hidden bg-zinc-950'
+        : 'relative w-full h-full rounded-[22px] overflow-hidden bg-zinc-950';
+
+  const cameraClass =
+    variant === 'thumbnail'
+      ? 'pointer-events-none absolute top-1.5 left-1/2 -translate-x-1/2 z-10 w-1.5 h-1.5 rounded-full bg-[#18181B]'
+      : variant === 'compact'
+        ? 'pointer-events-none absolute top-1.5 left-1/2 -translate-x-1/2 z-10 w-2 h-2 rounded-full bg-[#18181B]'
+        : 'pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-10 w-2.5 h-2.5 rounded-full bg-[#18181B]';
+
+  return (
+    <div className={outerClass}>
+      <div className={screenClass}>
+        <div aria-hidden="true" className={cameraClass} />
+        <img
+          src={screen.src}
+          alt={screen.alt}
+          loading={loading}
+          draggable={false}
+          className={`w-full h-full block ${
+            screen.fit === 'fill'
+              ? 'object-fill'
+              : 'object-cover object-center'
+          }`}
+        />
+      </div>
+    </div>
+  );
+};
 
 export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
   theme = 'light',
@@ -178,7 +230,46 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
                         : 'bg-[#111216] border-zinc-800/80'
                     }`}
                   >
-                    {hasImage && cardSrc ? (
+                    {item.screens && item.screens.length > 0 ? (
+                      <>
+                        <div className="w-full h-full flex items-center justify-center gap-3 sm:gap-4 p-4 sm:p-6 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                          {(item.previewScreenIndices && item.previewScreenIndices.length > 0
+                            ? item.previewScreenIndices
+                                .map((idx) => item.screens?.[idx])
+                                .filter((s): s is PlaygroundScreen => Boolean(s))
+                            : item.screens.slice(0, 3)
+                          ).map((screen) => (
+                            <AndroidMockupFrame
+                              key={screen.src}
+                              screen={screen}
+                              variant="thumbnail"
+                              loading="lazy"
+                            />
+                          ))}
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+                        >
+                          {item.screenCountLabel ? (
+                            <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-zinc-950/80 text-zinc-100 backdrop-blur-md border border-white/10">
+                              {item.screenCountLabel}
+                            </span>
+                          ) : (
+                            <span />
+                          )}
+                          <span
+                            className={`p-2 rounded-xl border backdrop-blur-md shadow-sm ${
+                              isLight
+                                ? 'bg-[#fef9ee]/95 border-[#e6d2ab] text-[#1d1407]'
+                                : 'bg-[#1c150a]/90 border-[#453318] text-[#fdf4e2]'
+                            }`}
+                          >
+                            <Maximize2 className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                      </>
+                    ) : hasImage && cardSrc ? (
                       <>
                         <img
                           src={cardSrc}
@@ -338,6 +429,7 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
   const isLight = theme === 'light';
   const [fitOverview, setFitOverview] = useState<boolean>(false);
   const lightboxScrollRef = useRef<HTMLDivElement>(null);
+  const phoneRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const inspectableItems = useMemo(
     () => (PORTFOLIO_DATA.playgroundItems || []).filter((item) => Boolean(item.image)),
@@ -519,21 +611,64 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
                   ? { background: activeItem.accentBg }
                   : undefined
               }
-              className={`flex-1 overflow-auto p-4 sm:p-6 ${
+              className={`flex-1 ${
                 !activeItem.accentBg
                   ? isLight
                     ? 'bg-zinc-100/90'
                     : 'bg-[#09090b]'
                   : ''
               } ${
-                activeItem.lightboxMode === 'scroll-y'
-                  ? 'flex justify-center items-start'
-                  : activeItem.lightboxMode === 'pan-x' && !fitOverview
-                    ? 'flex items-center justify-start'
-                    : 'flex items-center justify-center'
+                activeItem.screens && activeItem.screens.length > 0
+                  ? fitOverview
+                    ? 'overflow-y-auto overflow-x-hidden p-5 sm:p-8 flex flex-col'
+                    : 'overflow-x-auto overflow-y-auto snap-x snap-mandatory scroll-smooth flex flex-col'
+                  : activeItem.lightboxMode === 'scroll-y'
+                    ? 'overflow-auto p-4 sm:p-6 flex justify-center items-start'
+                    : activeItem.lightboxMode === 'pan-x' && !fitOverview
+                      ? 'overflow-auto p-4 sm:p-6 flex items-center justify-start'
+                      : 'overflow-auto p-4 sm:p-6 flex items-center justify-center'
               }`}
             >
-              {activeItem.lightboxMode === 'scroll-y' ? (
+              {activeItem.screens && activeItem.screens.length > 0 ? (
+                fitOverview ? (
+                  <div className="my-auto w-full max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 py-2">
+                    {activeItem.screens.map((screen, idx) => (
+                      <button
+                        key={screen.src}
+                        type="button"
+                        onClick={() => {
+                          setFitOverview(false);
+                          requestAnimationFrame(() => {
+                            phoneRefs.current[idx]?.scrollIntoView({
+                              behavior: 'smooth',
+                              inline: 'center',
+                              block: 'nearest',
+                            });
+                          });
+                        }}
+                        aria-label={`Inspect ${screen.alt}`}
+                        className="group/phone text-left rounded-[22px] sm:rounded-[24px] transition-transform duration-200 hover:-translate-y-1 cursor-pointer"
+                      >
+                        <AndroidMockupFrame screen={screen} variant="compact" />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="my-auto flex flex-nowrap items-center gap-6 w-max py-8 sm:py-10 px-[max(24px,calc(50%-110px))] sm:px-8 md:px-10">
+                    {activeItem.screens.map((screen, idx) => (
+                      <div
+                        key={screen.src}
+                        ref={(el) => {
+                          phoneRefs.current[idx] = el;
+                        }}
+                        className="shrink-0 snap-center"
+                      >
+                        <AndroidMockupFrame screen={screen} />
+                      </div>
+                    ))}
+                  </div>
+                )
+              ) : activeItem.lightboxMode === 'scroll-y' ? (
                 <img
                   src={activeItem.image}
                   alt={activeItem.title}
@@ -575,6 +710,15 @@ export const PlaygroundLightbox: React.FC<PlaygroundLightboxProps> = ({
                     }`}
                   >
                     Scroll horizontally to inspect every screen · Press Esc or click outside to close
+                  </p>
+                )}
+                {activeItem.lightboxMode === 'pan-x' && fitOverview && activeItem.screens && (
+                  <p
+                    className={`text-[11px] font-mono mt-1 ${
+                      isLight ? 'text-zinc-400' : 'text-zinc-500'
+                    }`}
+                  >
+                    Click any phone to zoom in · Press Esc or click outside to close
                   </p>
                 )}
                 {activeItem.lightboxMode === 'scroll-y' && (

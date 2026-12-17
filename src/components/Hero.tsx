@@ -249,9 +249,9 @@ export const Hero: React.FC<HeroProps> = ({ theme = 'light', onOpenContact }) =>
             >
               <div className="w-full h-full rounded-xl overflow-hidden bg-zinc-900">
                 <img
-                  src="/assets/aistudio/image_b9dfbee4.png"
+                  src="/assets/aistudio/image_ea10104c.png"
                   alt=""
-                  className="w-full h-full object-cover object-center scale-[1.18]"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </motion.div>

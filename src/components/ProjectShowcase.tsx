@@ -83,7 +83,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
           </div>
 
           <div className="max-w-3xl space-y-4 mb-8">
-            <h3 className={`text-4xl sm:text-6xl font-black font-display tracking-tight uppercase ${
+            <h3 className={`text-2xl sm:text-3xl font-semibold font-display tracking-tight ${
               isLight ? 'text-zinc-950' : 'text-white'
             }`}>
               {leadProject.title}
@@ -208,10 +208,8 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                 {/* 2. Bold Project Title + 3. Concise 2-Line Summary + 4. CTA Button */}
                 <div className="space-y-3 mb-7">
                   <h3
-                    className={`text-2xl sm:text-3xl font-extrabold font-display tracking-tight transition-colors ${
-                      isLight 
-                        ? 'text-zinc-950 group-hover:text-amber-700' 
-                        : 'text-white group-hover:text-amber-400'
+                    className={`text-2xl sm:text-3xl font-semibold font-display tracking-tight ${
+                      isLight ? 'text-zinc-950' : 'text-white'
                     }`}
                   >
                     {project.title}

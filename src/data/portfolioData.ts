@@ -189,6 +189,12 @@ export interface ExperienceItem {
   skills?: string[];
 }
 
+export interface PlaygroundScreen {
+  src: string;
+  alt: string;
+  fit?: 'cover' | 'fill';
+}
+
 export interface PlaygroundItem {
   id: string;
   title: string;
@@ -197,6 +203,8 @@ export interface PlaygroundItem {
   summary: string;
   image?: string;
   previewImage?: string;
+  screens?: PlaygroundScreen[];
+  previewScreenIndices?: number[];
   imageFit?: 'cover' | 'contain';
   imagePosition?: 'center' | 'top';
   lightboxMode?: 'fit' | 'pan-x' | 'scroll-y';
@@ -2082,6 +2090,17 @@ export const PORTFOLIO_DATA = {
       summary: "Reimagined the Rida rider experience with faster destination entry, clearer fare previews, and calmer live arrival tracking.",
       previewImage: "/assets/aistudio/rida_preview.png",
       image: "/assets/aistudio/image_f093a808.png",
+      screens: [
+        { src: "/assets/aistudio/playground/rida_screen_1.png", alt: "Rida splash screen", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_2.png", alt: "Rida push notification onboarding", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_3.png", alt: "Rida location permission prompt", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_4.png", alt: "Rida home services and recent trips", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_5.png", alt: "Rida destination search", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_6.png", alt: "Rida live driver arrival notification", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_7.png", alt: "Rida active trip tracking", fit: "cover" },
+        { src: "/assets/aistudio/playground/rida_screen_8.png", alt: "Rida trip details and fare breakdown", fit: "cover" }
+      ],
+      previewScreenIndices: [3, 4, 5],
       imageFit: "cover",
       imagePosition: "center",
       lightboxMode: "pan-x",
@@ -2108,6 +2127,15 @@ export const PORTFOLIO_DATA = {
       summary: "Send money securely to friends, family, or anyone using just their phone number. Recipients can claim funds instantly without needing an account beforehand.",
       previewImage: "/assets/aistudio/fintech_preview.png",
       image: "/assets/aistudio/image_6822542e.png",
+      screens: [
+        { src: "/assets/aistudio/playground/fintech_screen_1.png", alt: "Dark mode wallet dashboard", fit: "fill" },
+        { src: "/assets/aistudio/playground/fintech_screen_2.png", alt: "Light mode wallet dashboard", fit: "fill" },
+        { src: "/assets/aistudio/playground/fintech_screen_3.png", alt: "Choose transfer method", fit: "fill" },
+        { src: "/assets/aistudio/playground/fintech_screen_4.png", alt: "Offline phone-number transfer form", fit: "fill" },
+        { src: "/assets/aistudio/playground/fintech_screen_5.png", alt: "Review transfer summary", fit: "fill" },
+        { src: "/assets/aistudio/playground/fintech_screen_6.png", alt: "Transfer confirmation and claim status", fit: "fill" }
+      ],
+      previewScreenIndices: [0, 3, 5],
       imageFit: "cover",
       imagePosition: "center",
       lightboxMode: "pan-x",

@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { EASE_OUT_EXPO, TiltSpotlightCard } from './MotionPrimitives';
+import { EASE_OUT_EXPO } from './MotionPrimitives';
 
 interface AboutSectionProps {
   theme?: 'dark' | 'light';
@@ -15,32 +21,115 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   onOpenResume,
 }) => {
   const isLight = theme === 'light';
+  const shouldReduceMotion = useReducedMotion();
+
+  const [hovered, setHovered] = useState(false);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+
+  // Mirror Hero Designer Profile card 3D tilt + gentle sway physics
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), {
+    stiffness: 200,
+    damping: 20,
+  });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 200,
+    damping: 20,
+  });
+  const swayRotate = useSpring(useTransform(mx, [-0.5, 0.5], [2.4, -2.4]), {
+    stiffness: 120,
+    damping: 14,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const xPct = (e.clientX - rect.left) / rect.width;
+    const yPct = (e.clientY - rect.top) / rect.height;
+    mx.set(xPct - 0.5);
+    my.set(yPct - 0.5);
+  };
+
+  const handleMouseEnter = () => setHovered(true);
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    mx.set(0);
+    my.set(0);
+  };
 
   return (
-    <section id="about" className={`py-20 md:py-28 border-t transition-colors duration-200 ${
+    <section id="about" className={`py-20 md:py-28 border-t overflow-x-clip transition-colors duration-200 ${
       isLight ? 'border-zinc-200/80 bg-[#f5f5f4]' : 'border-zinc-800/80 bg-[#0c0d12]'
     }`}>
       <div className="w-full px-5 sm:px-8 md:px-12 lg:px-[90px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Interactive 3D Tilt + Spotlight Designer Profile Badge */}
-          <TiltSpotlightCard
-            theme={theme}
-            tiltRangeX={4.5}
-            tiltRangeY={5.5}
-            hoverLift={-3}
-            className={`group md:col-span-5 w-full max-w-[440px] mx-auto md:mx-0 rounded-3xl border overflow-hidden ${
-              isLight
-                ? 'bg-[#0b0d0e] border-zinc-200/90 shadow-lg shadow-zinc-900/10'
-                : 'bg-[#0b0d0e] border-zinc-800/90 shadow-2xl shadow-black/50'
-            }`}
+          {/* Left Column: High-Resolution Portrait Mirroring Hero Motion & Framing */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: EASE_OUT_EXPO }}
+            className="md:col-span-5 flex justify-center md:justify-start"
           >
-            <img
-              src="/assets/aistudio/image_be40ecbe.png"
-              alt="Otuya Martins — Product Designer Profile Badge"
-              loading="lazy"
-              className="w-full h-auto block object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-            />
-          </TiltSpotlightCard>
+            <motion.div
+              style={{
+                transformOrigin: 'top center',
+                rotate: shouldReduceMotion ? 0 : swayRotate,
+              }}
+              className="w-full max-w-[320px] md:max-w-[360px]"
+            >
+              <motion.div
+                onMouseMove={handleMouseMove}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+                animate={
+                  shouldReduceMotion
+                    ? undefined
+                    : {
+                        y: hovered ? -3 : 0,
+                      }
+                }
+                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                style={
+                  shouldReduceMotion
+                    ? undefined
+                    : {
+                        rotateX,
+                        rotateY,
+                        transformPerspective: 950,
+                      }
+                }
+                tabIndex={0}
+                className={`group relative w-full aspect-[4/5] rounded-[28px] border overflow-hidden transition-shadow duration-300 select-none ${
+                  isLight
+                    ? 'bg-zinc-100 border-zinc-900/12 shadow-[0_24px_56px_-16px_rgba(24,24,27,0.16),0_0_0_1px_rgba(16,185,129,0.14)]'
+                    : 'bg-zinc-900 border-emerald-400/30 shadow-[0_32px_72px_-12px_rgba(0,0,0,0.85),0_0_40px_-10px_rgba(52,211,153,0.22)]'
+                }`}
+              >
+                <img
+                  src="/assets/aistudio/image_ea10104c.png"
+                  alt="Otuya Martins — Product Designer"
+                  loading="lazy"
+                  className="w-full h-full block object-cover object-top grayscale group-hover:grayscale-0 group-focus-within:grayscale-0 group-active:grayscale-0 transition-[filter] duration-500 ease-out"
+                />
+
+                {/* Matching Subtle Inset Edge Rim Accent (Zero Haze Over Portrait) */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ${
+                    isLight ? 'ring-black/5' : 'ring-white/15'
+                  }`}
+                  style={{
+                    boxShadow: isLight
+                      ? 'inset 0 1px 0 rgba(255, 255, 255, 0.7)'
+                      : 'inset 0 1px 0 rgba(110, 231, 183, 0.35), inset -1px 0 18px rgba(52, 211, 153, 0.14)',
+                  }}
+                />
+              </motion.div>
+            </motion.div>
+          </motion.div>
 
           {/* Right Column: Narrative */}
           <motion.div
