@@ -56,7 +56,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             }`}>
               <span>04</span>
               <span>/</span>
-              <span>Personal Narrative</span>
+              <span>About</span>
             </div>
 
             <h2 className={`text-3xl sm:text-4xl font-extrabold font-display tracking-tight leading-tight ${

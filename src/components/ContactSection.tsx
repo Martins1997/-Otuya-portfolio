@@ -354,7 +354,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         type="text"
                         required
                         autoComplete="name"
-                        placeholder="e.g. Sarah Jenkins"
+                        placeholder="e.g. Tunde Adeyemi"
                         value={formData.name}
                         onChange={(e) => {
                           if (formError) setFormError(null);
@@ -383,7 +383,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme = 'light' 
                         type="email"
                         required
                         autoComplete="email"
-                        placeholder="e.g. sarah@venture.com"
+                        placeholder="e.g. tunde@company.com"
                         value={formData.email}
                         onChange={(e) => {
                           if (formError) setFormError(null);
